@@ -40,4 +40,6 @@ export interface UserInputSignal {
 export interface GateAnswerSignal {
   gateId: string;
   optionIndex: number;
+  /** A note beside the chosen option, or the typed answer to an agent's question. */
+  text?: string;
 }

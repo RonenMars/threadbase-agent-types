@@ -9,7 +9,20 @@ export type {
   AgentOutputPayload,
   GateOpenPayload,
   GateClosedPayload,
+  FlowRef,
+  StepRef,
+  RunEnding,
 } from './progress';
+
+export type {
+  FlowDefinition,
+  FlowStep,
+  FlowDecision,
+  FlowOption,
+  FlowAction,
+  FlowLabel,
+  StepKind,
+} from './flow';
 
 export type {
   ConversationTurn,

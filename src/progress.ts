@@ -1,4 +1,5 @@
 // packages/agent-types/src/progress.ts
+import type { FlowLabel, StepKind } from './flow';
 import type { Stage } from './stage';
 
 /**
@@ -40,6 +41,28 @@ export type ProgressEventType =
  *   the server can ship a new stage value without the client needing a
  *   coordinated release.
  */
+/** The flow a run follows, as its events name it. */
+export interface FlowRef {
+  name: string;
+  version?: string | number;
+}
+
+/** The step an event belongs to. */
+export interface StepRef {
+  id: string;
+  /** The step's label, or its id when the flow gives none. */
+  label: FlowLabel;
+  kind: StepKind;
+  /** 1-based position of the step in the flow. */
+  position: number;
+  /** 1-based count of the times this step has run in this run. */
+  attempt: number;
+  /** The role that runs the step. A decision step has none. */
+  role?: string;
+}
+
+export type RunEnding = 'finished' | 'stopped' | 'failed';
+
 export interface ProgressEvent {
   sessionId: string;
   turnId: string;
@@ -49,6 +72,12 @@ export interface ProgressEvent {
   stage?: Stage;
   reworkAttempt?: number;
   timestamp: number;
+  /** The flow the run follows. Absent on events from a pre-1.2.0 worker. */
+  flow?: FlowRef;
+  /** The step the event belongs to. Absent on events from a pre-1.2.0 worker. */
+  step?: StepRef;
+  /** How the run ended. Set on the run's last event only. */
+  ending?: RunEnding;
   payload?: Record<string, unknown>;
 }
 
@@ -80,6 +109,10 @@ export interface GateOpenPayload {
   prompt: string;
   detail?: string;
   options: string[];
+  /** `decision`: a flow's decision or "what now?". `question`: an agent asked. Absent means `decision`. */
+  intent?: 'decision' | 'question';
+  /** Indexes into `options` whose answer can carry a note. */
+  noteOptions?: number[];
 }
 
 /**

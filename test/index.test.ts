@@ -29,6 +29,16 @@ import type {
   GateOpenPayload,
   GateClosedPayload,
   GateAnswerSignal,
+  FlowDefinition,
+  FlowStep,
+  FlowDecision,
+  FlowOption,
+  FlowAction,
+  FlowLabel,
+  StepKind,
+  FlowRef,
+  StepRef,
+  RunEnding,
 } from '../src/index';
 
 describe('type re-exports', () => {
@@ -49,6 +59,18 @@ describe('type re-exports', () => {
     const closed: GateClosedPayload = { gateId: 'g', optionIndex: 0, timedOut: false };
     const answer: GateAnswerSignal = { gateId: 'g', optionIndex: 0 };
 
+    const kind: StepKind = 'agent';
+    const action: FlowAction = 'retry';
+    const label: FlowLabel = { en: 'Build' };
+    const option: FlowOption = { label: 'Stop', action: 'stop' };
+    const decision: FlowDecision = { question: 'q', options: [option] };
+    const step: FlowStep = { id: 'dev', role: 'developer' };
+    const flow: FlowDefinition = { name: 'f', steps: [step] };
+    const flowRef: FlowRef = { name: 'f' };
+    const stepRef: StepRef = { id: 'dev', label, kind, position: 1, attempt: 1 };
+    const ending: RunEnding = 'finished';
+
     expect({ stage, eventType, ev, out, turn, sig, add, open, closed, answer }).toBeDefined();
+    expect({ kind, action, decision, flow, flowRef, stepRef, ending }).toBeDefined();
   });
 });
