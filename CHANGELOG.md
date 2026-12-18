@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/RonenMars/threadbase-agent-types/compare/v1.1.0...v1.2.0) (2026-12-18)
+
+### Features
+
+* **types:** add flow definition types and a validator ([9ddb099](https://github.com/RonenMars/threadbase-agent-types/commit/9ddb0996aa415685f19d3cd421fb1660fc0c33a0))
+
 ## [1.1.0](https://github.com/RonenMars/threadbase-agent-types/compare/v1.0.0...v1.1.0) (2026-11-26)
 
 ### Features
