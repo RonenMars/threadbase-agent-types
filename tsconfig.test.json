@@ -7,7 +7,8 @@
     "sourceMap": false,
     "noEmit": true,
     "incremental": false,
-    "rootDir": "."
+    "rootDir": ".",
+    "resolveJsonModule": true
   },
   "include": ["src/**/*.ts", "test/**/*.ts"],
   "exclude": ["dist", "node_modules"]

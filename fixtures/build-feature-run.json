@@ -1,0 +1,608 @@
+[
+ {
+  "type": "stage_transition",
+  "stage": "processing",
+  "step": {
+   "id": "spec",
+   "label": "spec",
+   "kind": "agent",
+   "position": 1,
+   "attempt": 1,
+   "role": "spec-writer"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "02dfea92-bd2b-49b7-a892-ab756a48e730",
+  "seq": 0,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "processing",
+  "step": {
+   "id": "spec",
+   "label": "spec",
+   "kind": "agent",
+   "position": 1,
+   "attempt": 1,
+   "role": "spec-writer"
+  },
+  "payload": {
+   "content": "spec-writer output 1"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "6c5155d0-7029-4ae4-8a12-60d9167c43dc",
+  "seq": 1,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "review",
+  "step": {
+   "id": "check-spec",
+   "label": "check-spec",
+   "kind": "check",
+   "position": 2,
+   "attempt": 1,
+   "role": "burler"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "f4a8490a-3566-4a96-816f-e4b76535e54a",
+  "seq": 2,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "review",
+  "step": {
+   "id": "check-spec",
+   "label": "check-spec",
+   "kind": "check",
+   "position": 2,
+   "attempt": 1,
+   "role": "burler"
+  },
+  "payload": {
+   "content": "check notes 1"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "59a9b82e-6442-4f5e-93a1-61e11ddd479b",
+  "seq": 3,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "sign-off",
+  "step": {
+   "id": "approve-spec",
+   "label": "approve-spec",
+   "kind": "decision",
+   "position": 3,
+   "attempt": 1
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "d5248e5e-7dc7-496f-9117-6992bb85d2d7",
+  "seq": 4,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "gate_open",
+  "stage": "sign-off",
+  "step": {
+   "id": "approve-spec",
+   "label": "approve-spec",
+   "kind": "decision",
+   "position": 3,
+   "attempt": 1
+  },
+  "payload": {
+   "gateId": "7d3acb3c-611f-453e-8610-99479074b1d8",
+   "prompt": "Is this spec right? Approving accepts its recommended answers and deferrals. To change it, pick \"Request changes\" and say how.",
+   "options": [
+    "Approve",
+    "Request changes",
+    "Stop"
+   ],
+   "noteOptions": [
+    1
+   ]
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "1ebe08a2-8d77-41bc-99f6-dcf809ea19bd",
+  "seq": 5,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "gate_closed",
+  "stage": "sign-off",
+  "step": {
+   "id": "approve-spec",
+   "label": "approve-spec",
+   "kind": "decision",
+   "position": 3,
+   "attempt": 1
+  },
+  "payload": {
+   "gateId": "7d3acb3c-611f-453e-8610-99479074b1d8",
+   "optionIndex": 0,
+   "timedOut": false
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "ba4d3b8f-39d5-4a49-b546-f02568a9a1e6",
+  "seq": 6,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "processing",
+  "step": {
+   "id": "design",
+   "label": "design",
+   "kind": "agent",
+   "position": 4,
+   "attempt": 1,
+   "role": "weaver"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "dc5cbbea-2ffd-48f6-8fc7-1788f4424a2c",
+  "seq": 7,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "processing",
+  "step": {
+   "id": "design",
+   "label": "design",
+   "kind": "agent",
+   "position": 4,
+   "attempt": 1,
+   "role": "weaver"
+  },
+  "payload": {
+   "content": "weaver output 1"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "a13fdf67-ea8c-4be3-9dfa-a4a0647c729e",
+  "seq": 8,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "processing",
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 1,
+   "role": "weaver"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "767e6ef0-f97a-442c-97c3-7040154978aa",
+  "seq": 9,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "processing",
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 1,
+   "role": "weaver"
+  },
+  "payload": {
+   "content": "weaver output 2"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "00eaee4a-0852-4804-aa13-6c1205fd0fca",
+  "seq": 10,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "review",
+  "step": {
+   "id": "review",
+   "label": "review",
+   "kind": "check",
+   "position": 6,
+   "attempt": 1,
+   "role": "burler"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "c1cabf26-e5fe-4a03-829c-2f048d9255cb",
+  "seq": 11,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "review",
+  "step": {
+   "id": "review",
+   "label": "review",
+   "kind": "check",
+   "position": 6,
+   "attempt": 1,
+   "role": "burler"
+  },
+  "payload": {
+   "content": "check notes 2"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "45e45e6f-ab2c-4f5a-b506-c2aaaafc01fa",
+  "seq": 12,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "rework",
+  "reworkAttempt": 1,
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 2,
+   "role": "weaver"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "b0c0fd80-a6bf-4825-9257-fb714402279e",
+  "seq": 13,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "rework",
+  "reworkAttempt": 1,
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 2,
+   "role": "weaver"
+  },
+  "payload": {
+   "content": "weaver output 3"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "18c5f474-657e-4567-a15b-1fe60f8b2478",
+  "seq": 14,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "review",
+  "step": {
+   "id": "review",
+   "label": "review",
+   "kind": "check",
+   "position": 6,
+   "attempt": 2,
+   "role": "burler"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "f1d04f8a-696a-473e-9397-c6fb72410d3b",
+  "seq": 15,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "review",
+  "step": {
+   "id": "review",
+   "label": "review",
+   "kind": "check",
+   "position": 6,
+   "attempt": 2,
+   "role": "burler"
+  },
+  "payload": {
+   "content": "check notes 3"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "bcb9ff84-2fe1-4125-ac94-7599af0eace1",
+  "seq": 16,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "review",
+  "step": {
+   "id": "verify",
+   "label": "verify",
+   "kind": "check",
+   "position": 7,
+   "attempt": 1,
+   "role": "burler"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "0edd5192-aa0d-4c3a-b91c-9565163431f9",
+  "seq": 17,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "review",
+  "step": {
+   "id": "verify",
+   "label": "verify",
+   "kind": "check",
+   "position": 7,
+   "attempt": 1,
+   "role": "burler"
+  },
+  "payload": {
+   "content": "check notes 4"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "6ad99d60-4427-4754-952e-e8bfa3a4ac48",
+  "seq": 18,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "rework",
+  "reworkAttempt": 2,
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 3,
+   "role": "weaver"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "29e01242-e8b6-460c-b3c0-898c7deb377f",
+  "seq": 19,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "rework",
+  "reworkAttempt": 2,
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 3,
+   "role": "weaver"
+  },
+  "payload": {
+   "content": "weaver output 4"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "443ac010-744a-4b49-8180-505dacdd9a3f",
+  "seq": 20,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "review",
+  "step": {
+   "id": "review",
+   "label": "review",
+   "kind": "check",
+   "position": 6,
+   "attempt": 3,
+   "role": "burler"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "07c39a89-776b-4cd0-97a9-73d01dda9cd7",
+  "seq": 21,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "review",
+  "step": {
+   "id": "review",
+   "label": "review",
+   "kind": "check",
+   "position": 6,
+   "attempt": 3,
+   "role": "burler"
+  },
+  "payload": {
+   "content": "check notes 5"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "d82abc7c-69df-491f-b217-565d5f2eae74",
+  "seq": 22,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "review",
+  "step": {
+   "id": "verify",
+   "label": "verify",
+   "kind": "check",
+   "position": 7,
+   "attempt": 2,
+   "role": "burler"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "1e603691-931a-4a4e-8a4b-53dbac34c53b",
+  "seq": 23,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "review",
+  "step": {
+   "id": "verify",
+   "label": "verify",
+   "kind": "check",
+   "position": 7,
+   "attempt": 2,
+   "role": "burler"
+  },
+  "payload": {
+   "content": "check notes 6"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "67410fba-cb41-4fb8-aaf5-e4f95f39cb92",
+  "seq": 24,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "stage_transition",
+  "stage": "done",
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "d1856dfa-75d9-40d5-bea4-6ffdacde826c",
+  "seq": 25,
+  "timestamp": 1797617632
+ },
+ {
+  "type": "agent_output",
+  "stage": "done",
+  "ending": "finished",
+  "payload": {
+   "content": "weaver output 4"
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "3473d410-7c7f-41dd-89d1-1cb8efb3c0b5",
+  "seq": 26,
+  "timestamp": 1797617632
+ }
+]
