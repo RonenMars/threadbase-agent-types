@@ -28,6 +28,16 @@ describe('UserInputSignal', () => {
     expect(sig.conversationHistory).toHaveLength(2);
   });
 
+  it('carries a rerun button\'s choice and the run it refers to, with no new message', () => {
+    const sig: UserInputSignal = {
+      turnId: 'turn_002',
+      prompt: '',
+      conversationHistory: [],
+      rerun: { choice: 'continue', runId: 'turn_001' },
+    };
+    expect(sig.rerun).toEqual({ choice: 'continue', runId: 'turn_001' });
+  });
+
   it('accepts an empty history (first turn in a session)', () => {
     const sig: UserInputSignal = {
       turnId: 'turn_000',

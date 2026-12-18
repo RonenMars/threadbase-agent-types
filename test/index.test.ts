@@ -25,6 +25,7 @@ import type {
   AgentOutputPayload,
   ConversationTurn,
   UserInputSignal,
+  RerunChoice,
   SessionStageAddendum,
   GateOpenPayload,
   GateClosedPayload,
@@ -56,7 +57,8 @@ describe('type re-exports', () => {
     };
     const out: AgentOutputPayload = { content: 'x' };
     const turn: ConversationTurn = { role: 'user', content: 'x' };
-    const sig: UserInputSignal = { turnId: 't', prompt: 'p', conversationHistory: [] };
+    const rerun: RerunChoice = { choice: 'start', runId: 't0' };
+    const sig: UserInputSignal = { turnId: 't', prompt: '', conversationHistory: [], rerun };
     const add: SessionStageAddendum = {};
     const open: GateOpenPayload = { gateId: 'g', prompt: 'p', options: [] };
     const closed: GateClosedPayload = { gateId: 'g', optionIndex: 0, timedOut: false };

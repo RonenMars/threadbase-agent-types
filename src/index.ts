@@ -27,6 +27,7 @@ export type {
 export type {
   ConversationTurn,
   UserInputSignal,
+  RerunChoice,
   GateAnswerSignal,
 } from './signal';
 
