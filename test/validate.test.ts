@@ -255,6 +255,8 @@ describe('validateFlowDefinition: limits', () => {
   });
 
   it.each([
+    ['name', 64, (f: ReturnType<typeof withSignOff>, s: string) => (f.name = s)],
+    ['version', 32, (f: ReturnType<typeof withSignOff>, s: string) => Object.assign(f, { version: s })],
     ['description', 500, (f: ReturnType<typeof withSignOff>, s: string) => Object.assign(f, { description: s })],
     ['steps[0].id', 40, (f: ReturnType<typeof withSignOff>, s: string) => (f.steps[0].id = s)],
     ['steps[0].label', 80, (f: ReturnType<typeof withSignOff>, s: string) => (f.steps[0].label = s)],
@@ -268,6 +270,22 @@ describe('validateFlowDefinition: limits', () => {
     const over = withSignOff();
     set(over, 'x'.repeat(max + 1));
     expect(found(over)).toEqual([[path, 'LIMIT_EXCEEDED']]);
+  });
+
+  it('takes a name of lowercase letters, digits and hyphens only', () => {
+    for (const name of ['build-feature', 'v2', 'fix-website-3']) expect(validate({ ...buildFeature(), name })).toEqual([]);
+    for (const name of ['Build-Feature', 'build feature', 'build_feature', 'בנייה']) {
+      expect(found({ ...buildFeature(), name })).toEqual([['name', 'INVALID_TYPE']]);
+    }
+  });
+
+  it('caps a label at 10 languages', () => {
+    const languages = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`l${i}`, 'Spec']));
+    const flow = buildFeature();
+    flow.steps[0].label = languages(10);
+    expect(validate(flow)).toEqual([]);
+    flow.steps[0].label = languages(11);
+    expect(found(flow)).toEqual([['steps[0].label', 'LIMIT_EXCEEDED']]);
   });
 
   it('wants 2 to 6 options on a decision', () => {

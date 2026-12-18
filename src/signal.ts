@@ -31,6 +31,14 @@ export interface UserInputSignal {
   turnId: string;
   prompt: string;
   conversationHistory: ConversationTurn[];
+  /** Sent by a rerun button in place of a new message: run `runId` again from the start, or continue it. */
+  rerun?: RerunChoice;
+}
+
+/** A rerun button's choice about a stopped or failed run, named by its turn id. */
+export interface RerunChoice {
+  choice: 'start' | 'continue';
+  runId: string;
 }
 
 /**

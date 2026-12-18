@@ -33,6 +33,9 @@ export interface ValidateFlowOptions {
   submitted?: boolean;
 }
 
+const MAX_NAME = 64;
+const MAX_VERSION = 32;
+const MAX_LANGUAGES = 10;
 const MAX_STEPS = 20;
 const MAX_SEND_BACKS = 5;
 const MAX_INSTRUCTIONS = 4000;
@@ -90,6 +93,8 @@ export function validateFlowDefinition(definition: unknown, options: ValidateFlo
 
   const label = (value: unknown, path: string): void => {
     if (isObject(value)) {
+      const count = Object.keys(value).length;
+      if (count > MAX_LANGUAGES) fault(path, 'LIMIT_EXCEEDED', `${path} has ${count} languages; the limit is ${MAX_LANGUAGES}.`);
       for (const language of Object.keys(value)) text(value[language], `${path}.${language}`, MAX_LABEL, true);
     } else if (value !== undefined && typeof value !== 'string') {
       fault(path, 'INVALID_TYPE', `${path} must be text, or one text per language.`);
@@ -148,8 +153,13 @@ export function validateFlowDefinition(definition: unknown, options: ValidateFlo
     return faults;
   }
   unknownFields(definition, FLOW_FIELDS, '', 'a flow definition');
-  text(definition.name, 'name', Infinity, true);
-  if (definition.version !== undefined && typeof definition.version !== 'string' && typeof definition.version !== 'number') {
+  text(definition.name, 'name', MAX_NAME, true);
+  if (typeof definition.name === 'string' && !/^[a-z0-9-]*$/.test(definition.name)) {
+    fault('name', 'INVALID_TYPE', 'name may use only lowercase letters, digits and hyphens.');
+  }
+  if (typeof definition.version === 'string') {
+    text(definition.version, 'version', MAX_VERSION, false);
+  } else if (definition.version !== undefined && typeof definition.version !== 'number') {
     fault('version', 'INVALID_TYPE', 'version must be text or a number.');
   }
   text(definition.description, 'description', MAX_DESCRIPTION, false);
