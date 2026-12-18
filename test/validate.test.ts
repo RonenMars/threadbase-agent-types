@@ -188,6 +188,15 @@ describe('validateFlowDefinition: faults', () => {
     expect(found(flow)).toEqual([['steps[2].kind', 'UNKNOWN_KIND']]);
   });
 
+  it.each(['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf'])(
+    'rejects the kind "%s", a name every object has',
+    (kind) => {
+      const flow = buildFeature();
+      flow.steps[2].kind = kind;
+      expect(found(flow)).toEqual([['steps[2].kind', 'UNKNOWN_KIND']]);
+    },
+  );
+
   it('rejects an action the engine does not have', () => {
     const flow = withSignOff();
     (flow.steps[4].options as Array<Record<string, unknown>>)[1].action = 'back-to-dev';

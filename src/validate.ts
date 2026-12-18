@@ -183,7 +183,7 @@ export function validateFlowDefinition(definition: unknown, options: ValidateFlo
     let kind: string;
     if (step.kind === undefined) {
       kind = 'onReject' in step ? 'check' : 'options' in step ? 'decision' : 'agent';
-    } else if (typeof step.kind === 'string' && step.kind in STEP_FIELDS) {
+    } else if (typeof step.kind === 'string' && Object.keys(STEP_FIELDS).includes(step.kind)) {
       kind = step.kind;
     } else {
       label(step.label, `${p}.label`);
