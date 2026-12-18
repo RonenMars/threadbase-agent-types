@@ -25,22 +25,6 @@ export type ProgressEventType =
   | 'gate_open'
   | 'gate_closed';
 
-/**
- * The envelope worker activities POST to tb-streamer's webhook receiver.
- *
- * Identity:
- * - `sessionId` routes the event to the right WebSocket connection.
- * - `turnId` groups events that belong to the same user turn.
- * - `eventId` is the dedupe key. MUST be generated in workflow code via
- *   `workflow.uuid4()` so it survives Temporal replay — see spec §7.6.
- * - `seq` is monotonic within a turn for stable ordering.
- *
- * Wire compatibility:
- * - `stage` is typed as `Stage` here (the package owns the enum), but the
- *   webhook receiver accepts it as `string` for additive compatibility, so
- *   the server can ship a new stage value without the client needing a
- *   coordinated release.
- */
 /** The flow a run follows, as its events name it. */
 export interface FlowRef {
   name: string;
@@ -63,6 +47,22 @@ export interface StepRef {
 
 export type RunEnding = 'finished' | 'stopped' | 'failed';
 
+/**
+ * The envelope worker activities POST to tb-streamer's webhook receiver.
+ *
+ * Identity:
+ * - `sessionId` routes the event to the right WebSocket connection.
+ * - `turnId` groups events that belong to the same user turn.
+ * - `eventId` is the dedupe key. MUST be generated in workflow code via
+ *   `workflow.uuid4()` so it survives Temporal replay — see spec §7.6.
+ * - `seq` is monotonic within a turn for stable ordering.
+ *
+ * Wire compatibility:
+ * - `stage` is typed as `Stage` here (the package owns the enum), but the
+ *   webhook receiver accepts it as `string` for additive compatibility, so
+ *   the server can ship a new stage value without the client needing a
+ *   coordinated release.
+ */
 export interface ProgressEvent {
   sessionId: string;
   turnId: string;

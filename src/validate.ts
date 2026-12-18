@@ -167,7 +167,6 @@ export function validateFlowDefinition(definition: unknown, options: ValidateFlo
     fault('steps', 'LIMIT_EXCEEDED', `The flow has ${steps.length} steps; the limit is ${MAX_STEPS}.`);
   }
 
-  // Sets, so an oversized list of steps is still checked in one pass.
   const ids = new Set<string>();
   const agentIds = new Set<string>();
   steps.forEach((step: unknown, i: number) => {
@@ -210,7 +209,6 @@ export function validateFlowDefinition(definition: unknown, options: ValidateFlo
       return;
     }
 
-    // A checking step.
     const hasAgentBefore = agentIds.size > 0;
     if (!hasAgentBefore) fault(p, 'NO_AGENT_STEP_BEFORE', `${p} is a checking step, but no agent step comes before it.`);
 
