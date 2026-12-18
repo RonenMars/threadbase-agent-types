@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/RonenMars/threadbase-agent-types/compare/v1.2.0...v1.3.0) (2026-12-18)
+
+### Features
+
+* add the rerun choice, flow field caps and the recorded build-feature run ([5e1204c](https://github.com/RonenMars/threadbase-agent-types/commit/5e1204c675cc4f8348a22f7c51283b97d9bcd530))
+
 ## [1.2.0](https://github.com/RonenMars/threadbase-agent-types/compare/v1.1.0...v1.2.0) (2026-12-18)
 
 ### Features
