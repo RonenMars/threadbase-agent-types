@@ -5,9 +5,10 @@ name: Notify consumers on release tag
 # can bump the dep to the new version and open a PR.
 #
 # Requires a repository secret CONSUMER_DISPATCH_PAT: a Personal Access Token
-# with "repo" scope (or fine-grained: Contents read/write on both
-# RonenMars/threadbase-streamer and
-# RonenMars/threadbase-multi-agent-orchestration). The default
+# with "repo" scope (or fine-grained: Contents read/write on each of
+# RonenMars/threadbase-streamer,
+# RonenMars/threadbase-multi-agent-orchestration and
+# RonenMars/threadbase-mobile). The default
 # GITHUB_TOKEN cannot dispatch across repositories.
 on:
   push:
@@ -25,6 +26,7 @@ jobs:
         repo:
           - RonenMars/threadbase-streamer
           - RonenMars/threadbase-multi-agent-orchestration
+          - RonenMars/threadbase-mobile
     steps:
       - uses: actions/checkout@v4
         with:

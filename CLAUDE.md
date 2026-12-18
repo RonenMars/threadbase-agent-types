@@ -4,15 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`@threadbase-sh/agent-types` — the **wire contract** (shared TypeScript types) between two Threadbase Temporal services: the orchestrator (tb-multi-agent) and the WebSocket streamer (tb-streamer). It is types-only with **zero runtime dependencies**; the only runtime value exported is the frozen `STAGES` const in `src/stage.ts`.
+`@threadbase-sh/agent-types` — the **wire contract** (shared TypeScript types) between the Threadbase orchestrator (tb-multi-agent), the WebSocket streamer (tb-streamer) and the mobile app (tb-mobile). It has **zero runtime dependencies** and two runtime exports: the frozen `STAGES` const in `src/stage.ts` and `validateFlowDefinition` in `src/validate.ts`.
 
-Both consumers vendor this repo as a **git submodule** pinned to a SHA. A breaking change here is a breaking change to both services — coordinate the submodule SHA bump in the consuming repos when changing exported shapes.
+`src/validate.ts` decides whether a flow definition is valid. It runs in the orchestrator, in the streamer and inside a Temporal workflow bundle, so it imports nothing and uses no Node built-in. Its fault codes (`FlowFaultCode`) are a contract: consumers match on them, so add codes, never rename one.
+
+`fixtures/` ships with the package (`@threadbase-sh/agent-types/fixtures/<file>`): recorded runs the streamer and the app replay in their tests. The orchestrator records them; do not edit one by hand.
+
+The three consumers depend on the published npm package by semver range. A breaking change here is a breaking change to all three; on each release tag `notify-consumers.yml` sends them an `agent-types-released` dispatch.
 
 ## Commands
 
 - `npm run build` — `tsc` to `dist/` (CommonJS + `.d.ts`)
 - `npm run typecheck` — type-check without emit
-- `npm test` — vitest run (one-shot, not watch)
+- `npm test` — type-checks `src` and `test` (`tsconfig.test.json`), then vitest run (one-shot, not watch)
 
 Package manager is **npm** (`package-lock.json` is committed; CI uses `npm ci` on Node 24).
 

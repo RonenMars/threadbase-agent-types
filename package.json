@@ -1,7 +1,7 @@
 {
   "name": "@threadbase-sh/agent-types",
   "version": "1.1.0",
-  "description": "Shared wire types for the Threadbase multi-agent pipeline (tb-multi-agent ↔ tb-streamer).",
+  "description": "Shared wire types and the flow-definition validator for Threadbase multi-agent runs (orchestrator, streamer, mobile app).",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -20,11 +20,13 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./fixtures/*": "./fixtures/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "src",
+    "fixtures",
     "README.md"
   ],
   "scripts": {
