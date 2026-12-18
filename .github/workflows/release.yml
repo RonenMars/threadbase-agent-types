@@ -12,6 +12,8 @@ jobs:
     permissions:
       contents: write
       issues: write
+      # Lets the job start notify-consumers.yml after a release.
+      actions: write
       pull-requests: write
       # OIDC token used by @semantic-release/npm for npm Trusted Publishing.
       # With a trusted publisher configured on npmjs.com (repo + release.yml
@@ -33,14 +35,32 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # A failing test stops the job here, before anything is published.
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
 
       - name: Run semantic-release
+        id: release
         # npm authentication is handled by Trusted Publishing (OIDC): with the
         # job's `id-token: write` permission and a trusted publisher configured
         # on npmjs.com, @semantic-release/npm obtains a short-lived token at
         # publish time. No NODE_AUTH_TOKEN / NPM_TOKEN secret is required.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+        run: |
+          before=$(git tag -l 'v*' | sort -V | tail -1)
+          npx semantic-release
+          after=$(git tag -l 'v*' | sort -V | tail -1)
+          if [ "$before" != "$after" ]; then echo "released=true" >> "$GITHUB_OUTPUT"; fi
+
+      # The release tag is pushed with GITHUB_TOKEN, and a push made with that
+      # token starts no workflow. A workflow_dispatch made with it does, so the
+      # job starts the notification itself when a version was released.
+      - name: Notify consumers
+        if: steps.release.outputs.released == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run notify-consumers.yml --ref main

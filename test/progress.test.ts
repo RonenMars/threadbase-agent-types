@@ -6,6 +6,9 @@ import type {
   AgentOutputPayload,
   GateOpenPayload,
   GateClosedPayload,
+  FlowRef,
+  StepRef,
+  RunEnding,
 } from '../src/progress';
 import type { Stage } from '../src/stage';
 
@@ -124,3 +127,75 @@ describe('gate events', () => {
     expect(type).toBe('gate_closed');
   });
 });
+
+describe('ProgressEvent flow fields (1.2.0)', () => {
+  const base = { sessionId: 'sess_abc', turnId: 'turn_001', eventId: 'evt_200', seq: 0, timestamp: 1717430000 };
+
+  it('still accepts an event written for 1.1.0, with no flow, step or ending', () => {
+    const ev: ProgressEvent = { ...base, type: 'stage_transition', stage: 'rework', reworkAttempt: 1 };
+    expect(ev.flow).toBeUndefined();
+    expect(ev.step).toBeUndefined();
+    expect(ev.ending).toBeUndefined();
+  });
+
+  it('carries the flow and the step beside the stage', () => {
+    const ev: ProgressEvent = {
+      ...base,
+      type: 'stage_transition',
+      stage: 'rework',
+      flow: { name: 'build-feature', version: 1 },
+      step: { id: 'dev', label: { en: 'Build' }, kind: 'agent', position: 2, attempt: 2, role: 'developer' },
+    };
+    expect(ev.step?.attempt).toBe(2);
+    expect(ev.flow?.name).toBe('build-feature');
+  });
+
+  it('carries a decision step, which has no role', () => {
+    const step: StepRef = { id: 'sign-off', label: 'Sign-off', kind: 'decision', position: 5, attempt: 1 };
+    const flow: FlowRef = { name: 'default' };
+    const ev: ProgressEvent = { ...base, type: 'gate_open', stage: 'sign-off', flow, step };
+    expect(ev.step?.role).toBeUndefined();
+  });
+
+  it('carries how the run ended on its last event', () => {
+    const endings: RunEnding[] = ['finished', 'stopped', 'failed'];
+    const ev: ProgressEvent = { ...base, type: 'stage_transition', stage: 'done', ending: 'stopped' };
+    expect(endings).toContain(ev.ending);
+  });
+
+  it('rejects an unknown stage, step kind and ending', () => {
+    // @ts-expect-error — stage is still one of STAGES.
+    const badStage: ProgressEvent = { ...base, type: 'stage_transition', stage: 'spec' };
+    // @ts-expect-error — a step's kind is agent, check or decision.
+    const badKind: StepRef = { id: 'dev', label: 'Build', kind: 'review', position: 1, attempt: 1 };
+    // @ts-expect-error — a run ends as finished, stopped or failed.
+    const badEnding: RunEnding = 'cancelled';
+    expect([badStage, badKind, badEnding]).toHaveLength(3);
+  });
+});
+
+describe('GateOpenPayload (1.2.0)', () => {
+  it('still accepts a payload written for 1.1.0', () => {
+    const p: GateOpenPayload = { gateId: 'gate_1', prompt: 'Release this answer?', options: ['Approve', 'Stop'] };
+    expect(p.intent).toBeUndefined();
+  });
+
+  it("tells a flow's decision from an agent's question, and marks the options that take a note", () => {
+    const decision: GateOpenPayload = {
+      gateId: 'gate_1',
+      prompt: 'Release this answer?',
+      options: ['Approve', 'Request changes', 'Stop'],
+      intent: 'decision',
+      noteOptions: [1],
+    };
+    const question: GateOpenPayload = {
+      gateId: 'gate_2',
+      prompt: 'Which database should the migration target?',
+      options: ['Postgres', 'SQLite', 'Stop the run'],
+      intent: 'question',
+    };
+    expect(decision.noteOptions).toEqual([1]);
+    expect(question.intent).toBe('question');
+  });
+});
+

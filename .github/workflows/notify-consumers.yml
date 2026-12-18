@@ -1,13 +1,16 @@
 name: Notify consumers on release tag
 
-# When a version tag (v*) is pushed to this repo (semantic-release tags the
-# release), notify the repos that depend on @threadbase-sh/agent-types so they
-# can bump the dep to the new version and open a PR.
+# After a release, notify the repos that depend on @threadbase-sh/agent-types
+# so they can bump the dep to the new version and open a PR. release.yml starts
+# this workflow by workflow_dispatch: the tag semantic-release pushes with
+# GITHUB_TOKEN starts nothing, so the tag trigger below only fires for a tag
+# pushed by a person.
 #
 # Requires a repository secret CONSUMER_DISPATCH_PAT: a Personal Access Token
-# with "repo" scope (or fine-grained: Contents read/write on both
-# RonenMars/threadbase-streamer and
-# RonenMars/threadbase-multi-agent-orchestration). The default
+# with "repo" scope (or fine-grained: Contents read/write on each of
+# RonenMars/threadbase-streamer,
+# RonenMars/threadbase-multi-agent-orchestration and
+# RonenMars/threadbase-mobile). The default
 # GITHUB_TOKEN cannot dispatch across repositories.
 on:
   push:
@@ -25,6 +28,7 @@ jobs:
         repo:
           - RonenMars/threadbase-streamer
           - RonenMars/threadbase-multi-agent-orchestration
+          - RonenMars/threadbase-mobile
     steps:
       - uses: actions/checkout@v4
         with:

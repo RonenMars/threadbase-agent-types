@@ -43,4 +43,9 @@ describe('GateAnswerSignal', () => {
     const sig: GateAnswerSignal = { gateId: 'gate_1', optionIndex: 1 };
     expect(sig).toEqual({ gateId: 'gate_1', optionIndex: 1 });
   });
+
+  it('carries a note beside the chosen option', () => {
+    const sig: GateAnswerSignal = { gateId: 'gate_1', optionIndex: 1, text: 'Keep the header as it is.' };
+    expect(sig.text).toBe('Keep the header as it is.');
+  });
 });

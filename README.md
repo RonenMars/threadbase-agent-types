@@ -1,51 +1,45 @@
-# @threadbase/agent-types
+# @threadbase-sh/agent-types
 
-Shared wire types for the Threadbase multi-agent pipeline.
+Shared wire types for Threadbase multi-agent runs, and the validator for flow definitions.
 
-These types live on the boundary between two processes:
+These types live on the boundary between three programs:
 
-- **tb-multi-agent** — the Temporal worker that runs the orchestrator + turn workflows and the AI-agent activities.
-- **tb-streamer** — the Temporal client that owns the WebSocket connection to the mobile frontend and writes JSONL.
+- **tb-multi-agent** — the Temporal worker that runs the flows and the AI-agent activities.
+- **tb-streamer** — the Temporal client that owns the WebSocket connection to the app and writes JSONL.
+- **tb-mobile** — the app that shows a run and answers its questions.
 
-Both processes consume this package so the wire shapes (progress events, signal payloads, session addendum, final-answer flags) stay in sync. There is no runtime code beyond a single frozen `STAGES` array; everything else is type-only.
+All three consume this package so the wire shapes (flow definitions, progress events, signal payloads, session addendum, final-answer flags) stay in sync.
+
+## Runtime exports
+
+The package has no runtime dependencies and two runtime exports:
+
+- `STAGES` — the frozen list of stage names.
+- `validateFlowDefinition(definition, { roles, submitted })` — returns every fault in a flow definition, each with a `path`, a `code` and a `message`; an empty list means the definition is valid. It imports nothing and uses no Node built-in, so it also runs inside a Temporal workflow bundle.
+
+Everything else is type-only.
+
+## Fixtures
+
+`fixtures/` ships recorded runs that the streamer and the app replay in their tests.
+See [`fixtures/README.md`](fixtures/README.md).
 
 ## How consumers depend on this
 
-Both consumers add this repo as a **git submodule** at a pinned commit, then point their `package.json` at the submodule path via a `file:` dep:
+Each consumer depends on the published npm package by semver range:
 
 ```jsonc
-// tb-multi-agent/packages/agent-types/  ← submodule path
-// tb-streamer/vendor/agent-types/       ← submodule path
-
-"@threadbase/agent-types": "file:packages/agent-types"  // tb-multi-agent
-"@threadbase/agent-types": "file:vendor/agent-types"    // tb-streamer
+"@threadbase-sh/agent-types": "^1.2.0"
 ```
 
-Bumping the wire contract is a deliberate three-step act:
-
-1. Edit + commit + push here.
-2. In the consuming repo, `git submodule update --remote vendor/agent-types` (or `packages/agent-types`).
-3. Commit the submodule SHA bump in the consuming repo.
-
-This pattern mirrors how `tb-streamer` consumes `@threadbase/scanner` today.
-
-## Why `private: true` in package.json
-
-The package is **source-public** (this repo is public on GitHub) but **not published to npm**. The `private: true` flag prevents accidental `npm publish` runs. The roadmap for going registry-public lives alongside the tb-streamer distribution refactor — both packages move to npm together (Stage 3 in `tb-multi-agent/docs/ROADMAP.md`).
-
-## Stages of distribution maturity
-
-- ~~**Stage 1:** local `file:` dep, sibling-checkout requirement.~~ Retired 2026-06-04.
-- **Stage 2 (current):** standalone GitHub repo, consumed via git submodule. Both consumers pin a SHA.
-- **Stage 3 (planned):** published npm package. See `tb-multi-agent/docs/ROADMAP.md` and the tb-streamer distribution-refactor spec for the broader unification.
+semantic-release publishes from `main` on a `feat:` or `fix:` commit title.
+After each release, the release job starts `notify-consumers.yml`, which sends an `agent-types-released` dispatch to the three consumer repositories.
 
 ## Local development
 
 ```bash
 npm install
-npm test       # vitest, 23 tests
+npm test       # type-checks src and test, then vitest
 npm run build  # tsc → dist/
 npm run typecheck
 ```
-
-The package is self-contained: no runtime deps, only `typescript` + `vitest` as devDeps.

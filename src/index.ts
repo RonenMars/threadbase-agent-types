@@ -9,7 +9,20 @@ export type {
   AgentOutputPayload,
   GateOpenPayload,
   GateClosedPayload,
+  FlowRef,
+  StepRef,
+  RunEnding,
 } from './progress';
+
+export type {
+  FlowDefinition,
+  FlowStep,
+  FlowDecision,
+  FlowOption,
+  FlowAction,
+  FlowLabel,
+  StepKind,
+} from './flow';
 
 export type {
   ConversationTurn,
@@ -18,3 +31,6 @@ export type {
 } from './signal';
 
 export type { SessionStageAddendum } from './session';
+
+export { validateFlowDefinition } from './validate';
+export type { FlowFault, FlowFaultCode, ValidateFlowOptions } from './validate';

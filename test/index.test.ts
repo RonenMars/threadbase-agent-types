@@ -9,10 +9,10 @@ describe('public surface', () => {
   });
 
   it('exports the expected runtime value keys (and nothing else)', () => {
-    // Types are erased at runtime; STAGES is the only runtime export.
-    // This guards against accidentally exporting a runtime helper that
-    // wasn't part of the spec.
-    expect(Object.keys(api).sort()).toEqual(['STAGES']);
+    // Types are erased at runtime; STAGES and the flow validator are the
+    // only runtime exports. This guards against accidentally exporting a
+    // runtime helper that wasn't part of the spec.
+    expect(Object.keys(api).sort()).toEqual(['STAGES', 'validateFlowDefinition']);
   });
 });
 
@@ -29,6 +29,19 @@ import type {
   GateOpenPayload,
   GateClosedPayload,
   GateAnswerSignal,
+  FlowDefinition,
+  FlowStep,
+  FlowDecision,
+  FlowOption,
+  FlowAction,
+  FlowLabel,
+  StepKind,
+  FlowRef,
+  StepRef,
+  RunEnding,
+  FlowFault,
+  FlowFaultCode,
+  ValidateFlowOptions,
 } from '../src/index';
 
 describe('type re-exports', () => {
@@ -49,6 +62,24 @@ describe('type re-exports', () => {
     const closed: GateClosedPayload = { gateId: 'g', optionIndex: 0, timedOut: false };
     const answer: GateAnswerSignal = { gateId: 'g', optionIndex: 0 };
 
+    const kind: StepKind = 'agent';
+    const action: FlowAction = 'retry';
+    const label: FlowLabel = { en: 'Build' };
+    const option: FlowOption = { label: 'Stop', action: 'stop' };
+    const decision: FlowDecision = { question: 'q', options: [option] };
+    const step: FlowStep = { id: 'dev', role: 'developer' };
+    const flow: FlowDefinition = { name: 'f', steps: [step] };
+    const flowRef: FlowRef = { name: 'f' };
+    const stepRef: StepRef = { id: 'dev', label, kind, position: 1, attempt: 1 };
+    const ending: RunEnding = 'finished';
+
     expect({ stage, eventType, ev, out, turn, sig, add, open, closed, answer }).toBeDefined();
+    const code: FlowFaultCode = 'UNKNOWN_ROLE';
+    const fault: FlowFault = { path: 'steps[0].role', code, message: 'm' };
+    const opts: ValidateFlowOptions = { roles: ['developer'], submitted: true };
+
+    expect({ kind, action, decision, flow, flowRef, stepRef, ending }).toBeDefined();
+    expect(api.validateFlowDefinition(flow, opts)).toEqual([]);
+    expect(fault.code).toBe(code);
   });
 });
