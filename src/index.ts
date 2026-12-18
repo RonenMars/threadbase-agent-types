@@ -31,3 +31,6 @@ export type {
 } from './signal';
 
 export type { SessionStageAddendum } from './session';
+
+export { validateFlowDefinition } from './validate';
+export type { FlowFault, FlowFaultCode, ValidateFlowOptions } from './validate';
