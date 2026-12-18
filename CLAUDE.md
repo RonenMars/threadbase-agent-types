@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `fixtures/` ships with the package (`@threadbase-sh/agent-types/fixtures/<file>`): recorded runs the streamer and the app replay in their tests. The orchestrator records them; do not edit one by hand.
 
-The three consumers depend on the published npm package by semver range. A breaking change here is a breaking change to all three; on each release tag `notify-consumers.yml` sends them an `agent-types-released` dispatch.
+The three consumers depend on the published npm package by semver range. A breaking change here is a breaking change to all three; after each release the release job starts `notify-consumers.yml`, which sends them an `agent-types-released` dispatch.
 
 ## Commands
 

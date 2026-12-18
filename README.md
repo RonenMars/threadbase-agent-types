@@ -33,7 +33,7 @@ Each consumer depends on the published npm package by semver range:
 ```
 
 semantic-release publishes from `main` on a `feat:` or `fix:` commit title.
-On each release tag, `notify-consumers.yml` sends an `agent-types-released` dispatch to the three consumer repositories.
+After each release, the release job starts `notify-consumers.yml`, which sends an `agent-types-released` dispatch to the three consumer repositories.
 
 ## Local development
 
