@@ -16,9 +16,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "02dfea92-bd2b-49b7-a892-ab756a48e730",
+  "eventId": "7c490691-3b31-444b-b22d-244651a02585",
   "seq": 0,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -40,9 +40,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "6c5155d0-7029-4ae4-8a12-60d9167c43dc",
+  "eventId": "d428eb89-3aa5-49b3-9ef6-34188bf1e3d5",
   "seq": 1,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -61,9 +61,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "f4a8490a-3566-4a96-816f-e4b76535e54a",
+  "eventId": "4652e379-feff-46e0-be98-6607002cc9b5",
   "seq": 2,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -85,9 +85,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "59a9b82e-6442-4f5e-93a1-61e11ddd479b",
+  "eventId": "7091c692-4112-4dbc-b233-f8279ef2c773",
   "seq": 3,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -105,9 +105,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "d5248e5e-7dc7-496f-9117-6992bb85d2d7",
+  "eventId": "5da73324-a3bd-4cfb-b425-11588ee77eb5",
   "seq": 4,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "gate_open",
@@ -120,7 +120,7 @@
    "attempt": 1
   },
   "payload": {
-   "gateId": "7d3acb3c-611f-453e-8610-99479074b1d8",
+   "gateId": "7bd693b2-78d1-49c5-9f76-c83b965f2ca8",
    "prompt": "Is this spec right? Approving accepts its recommended answers and deferrals. To change it, pick \"Request changes\" and say how.",
    "options": [
     "Approve",
@@ -137,9 +137,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "1ebe08a2-8d77-41bc-99f6-dcf809ea19bd",
+  "eventId": "582c2cfa-3271-4180-8d73-38e9cffe2b75",
   "seq": 5,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "gate_closed",
@@ -152,7 +152,7 @@
    "attempt": 1
   },
   "payload": {
-   "gateId": "7d3acb3c-611f-453e-8610-99479074b1d8",
+   "gateId": "7bd693b2-78d1-49c5-9f76-c83b965f2ca8",
    "optionIndex": 0,
    "timedOut": false
   },
@@ -162,9 +162,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "ba4d3b8f-39d5-4a49-b546-f02568a9a1e6",
+  "eventId": "eb19209a-36d1-4832-8613-cd46333ad9dc",
   "seq": 6,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -183,9 +183,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "dc5cbbea-2ffd-48f6-8fc7-1788f4424a2c",
+  "eventId": "7c05a29b-8857-4d24-bd2b-19d87e0ba718",
   "seq": 7,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -207,9 +207,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "a13fdf67-ea8c-4be3-9dfa-a4a0647c729e",
+  "eventId": "85dbca01-35e1-42d7-ba2e-2c3f95fe8751",
   "seq": 8,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -228,9 +228,65 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "767e6ef0-f97a-442c-97c3-7040154978aa",
+  "eventId": "06de9827-5b8f-4eef-83df-2c2515581353",
   "seq": 9,
-  "timestamp": 1797617632
+  "timestamp": 1797968470
+ },
+ {
+  "type": "gate_open",
+  "stage": "processing",
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 1,
+   "role": "weaver"
+  },
+  "payload": {
+   "gateId": "1098f258-639d-417b-84c0-4500dd47c01e",
+   "prompt": "Which database?",
+   "intent": "question",
+   "options": [
+    "SQLite",
+    "Stop the run"
+   ]
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "ef166fe5-8f7e-4e56-b5b0-416d328bebcd",
+  "seq": 10,
+  "timestamp": 1797968470
+ },
+ {
+  "type": "gate_closed",
+  "stage": "processing",
+  "step": {
+   "id": "dev",
+   "label": "dev",
+   "kind": "agent",
+   "position": 5,
+   "attempt": 1,
+   "role": "weaver"
+  },
+  "payload": {
+   "gateId": "1098f258-639d-417b-84c0-4500dd47c01e",
+   "optionIndex": 0,
+   "timedOut": false
+  },
+  "flow": {
+   "name": "build-feature",
+   "version": 1
+  },
+  "sessionId": "sess-build-feature",
+  "turnId": "turn-build-feature",
+  "eventId": "9fcf24ab-7d00-4f68-b27d-a50a1189a6b9",
+  "seq": 11,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -252,9 +308,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "00eaee4a-0852-4804-aa13-6c1205fd0fca",
-  "seq": 10,
-  "timestamp": 1797617632
+  "eventId": "f3f045cb-8d88-413f-a9e6-d54d78132f18",
+  "seq": 12,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -273,9 +329,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "c1cabf26-e5fe-4a03-829c-2f048d9255cb",
-  "seq": 11,
-  "timestamp": 1797617632
+  "eventId": "38afa3cc-4daa-4df1-8de4-0d7cbb209420",
+  "seq": 13,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -297,9 +353,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "45e45e6f-ab2c-4f5a-b506-c2aaaafc01fa",
-  "seq": 12,
-  "timestamp": 1797617632
+  "eventId": "384fb636-8b63-4b61-b36b-d6361a3c636e",
+  "seq": 14,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -319,9 +375,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "b0c0fd80-a6bf-4825-9257-fb714402279e",
-  "seq": 13,
-  "timestamp": 1797617632
+  "eventId": "aed4b951-e989-4fc9-af5d-2284271873fe",
+  "seq": 15,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -344,9 +400,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "18c5f474-657e-4567-a15b-1fe60f8b2478",
-  "seq": 14,
-  "timestamp": 1797617632
+  "eventId": "bb2e9c51-13f0-40e0-9233-f9588b60936b",
+  "seq": 16,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -365,9 +421,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "f1d04f8a-696a-473e-9397-c6fb72410d3b",
-  "seq": 15,
-  "timestamp": 1797617632
+  "eventId": "af152e34-a9bd-4454-aaab-8eef57716284",
+  "seq": 17,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -389,9 +445,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "bcb9ff84-2fe1-4125-ac94-7599af0eace1",
-  "seq": 16,
-  "timestamp": 1797617632
+  "eventId": "21944ef7-356c-408c-b7da-b510bc1261a2",
+  "seq": 18,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -410,9 +466,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "0edd5192-aa0d-4c3a-b91c-9565163431f9",
-  "seq": 17,
-  "timestamp": 1797617632
+  "eventId": "9d53d8ca-cd21-4373-8c6e-6cf106afdc60",
+  "seq": 19,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -434,9 +490,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "6ad99d60-4427-4754-952e-e8bfa3a4ac48",
-  "seq": 18,
-  "timestamp": 1797617632
+  "eventId": "e91465b4-e831-40f3-8ad0-bd614e3ea417",
+  "seq": 20,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -456,9 +512,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "29e01242-e8b6-460c-b3c0-898c7deb377f",
-  "seq": 19,
-  "timestamp": 1797617632
+  "eventId": "cc6b1de6-42fe-44be-bff5-9b1b8e02e329",
+  "seq": 21,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -481,9 +537,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "443ac010-744a-4b49-8180-505dacdd9a3f",
-  "seq": 20,
-  "timestamp": 1797617632
+  "eventId": "da0fbc83-c33f-41be-a902-05fe938f134f",
+  "seq": 22,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -502,9 +558,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "07c39a89-776b-4cd0-97a9-73d01dda9cd7",
-  "seq": 21,
-  "timestamp": 1797617632
+  "eventId": "8d4d8af1-a345-4c89-b5be-4c86634d457f",
+  "seq": 23,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -526,9 +582,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "d82abc7c-69df-491f-b217-565d5f2eae74",
-  "seq": 22,
-  "timestamp": 1797617632
+  "eventId": "81d46b7d-b1b6-4937-b4e9-0c88882d9a69",
+  "seq": 24,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -547,9 +603,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "1e603691-931a-4a4e-8a4b-53dbac34c53b",
-  "seq": 23,
-  "timestamp": 1797617632
+  "eventId": "15b05e32-2257-4b12-af14-597db334777c",
+  "seq": 25,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -571,9 +627,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "67410fba-cb41-4fb8-aaf5-e4f95f39cb92",
-  "seq": 24,
-  "timestamp": 1797617632
+  "eventId": "d8630d96-d269-4320-bab4-b674c5b6c435",
+  "seq": 26,
+  "timestamp": 1797968470
  },
  {
   "type": "stage_transition",
@@ -584,9 +640,9 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "d1856dfa-75d9-40d5-bea4-6ffdacde826c",
-  "seq": 25,
-  "timestamp": 1797617632
+  "eventId": "29f58e0d-10ed-435d-b9cf-ed8528a89041",
+  "seq": 27,
+  "timestamp": 1797968470
  },
  {
   "type": "agent_output",
@@ -601,8 +657,8 @@
   },
   "sessionId": "sess-build-feature",
   "turnId": "turn-build-feature",
-  "eventId": "3473d410-7c7f-41dd-89d1-1cb8efb3c0b5",
-  "seq": 26,
-  "timestamp": 1797617632
+  "eventId": "ea2f3d65-31e0-4708-b22c-a2937953ed99",
+  "seq": 28,
+  "timestamp": 1797968470
  }
 ]
