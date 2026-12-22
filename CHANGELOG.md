@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/RonenMars/threadbase-agent-types/compare/v1.3.0...v1.4.0) (2026-12-22)
+
+### Features
+
+* **fixtures:** include an agent question in the recorded flow ([#14](https://github.com/RonenMars/threadbase-agent-types/issues/14)) ([8804e21](https://github.com/RonenMars/threadbase-agent-types/commit/8804e21128e3e99b57e2338eb08161106091271a))
+
 ## [1.3.0](https://github.com/RonenMars/threadbase-agent-types/compare/v1.2.0...v1.3.0) (2026-12-18)
 
 ### Features

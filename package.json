@@ -1,6 +1,6 @@
 {
   "name": "@threadbase-sh/agent-types",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Shared wire types and the flow-definition validator for Threadbase multi-agent runs (orchestrator, streamer, mobile app).",
   "license": "MIT",
   "repository": {
