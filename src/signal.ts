@@ -44,6 +44,7 @@ export interface RerunChoice {
 /**
  * Payload of the `gateAnswer` signal tb-streamer sends when the user answers
  * a `gate_open` card. `optionIndex` indexes `GateOpenPayload.options`.
+ * For a typed answer to an agent question, send -1 with nonblank `text`.
  */
 export interface GateAnswerSignal {
   gateId: string;

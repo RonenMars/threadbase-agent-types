@@ -119,7 +119,7 @@ export interface GateOpenPayload {
  * Payload of a `gate_closed` event. Stored in `ProgressEvent.payload`.
  *
  * - `optionIndex` is the option taken: the answer, or the gate's timeout
- *   default when `timedOut` is true.
+ *   default when `timedOut` is true. A typed answer to a question uses -1.
  */
 export interface GateClosedPayload {
   gateId: string;
